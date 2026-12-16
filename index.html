@@ -1,0 +1,301 @@
+[16.12.2026 21:07] Тимоха: `html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discovering the UK — 11th Form Quiz (Unit 4)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        uk: {
+                            navy: '#012169',
+                            navyDark: '#001544',
+                            navyLight: '#1a3a82',
+                            red: '#C8102E',
+                            redDark: '#9e0b23',
+                            redLight: '#fdf2f4',
+                            slate: '#f8fafc',
+                            gold: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle entrance animation */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-question {
+            animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .matching-btn {
+            transition: all 0.2s ease;
+        }
+        .matching-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .uk-backdrop {
+            background: linear-gradient(180deg, #e0e7ff 0%, #f1f5f9 45%, #e2e8f0 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="uk-backdrop text-slate-800 min-h-screen flex flex-col justify-between selection:bg-uk-navy selection:text-white relative overflow-x-hidden">
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div class="w-full max-w-2xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-white overflow-hidden">
+            
+            <!-- ==================== 1. WELCOME SCREEN ==================== -->
+            <section id="welcome-screen" class="animate-question">
+                <!-- Panoramic Real-Life London Skyline Banner -->
+                <div class="relative h-56 sm:h-64 bg-uk-navy overflow-hidden text-white flex flex-col justify-between p-5 sm:p-7">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall_(cropped).jpg?width=1200"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Clock_Tower_-_Palace_of_Westminster,_London_-_May_2007.jpg?width=1200';"
+[16.12.2026 21:07] Тимоха: alt="Palace of Westminster and Big Ben, London"
+                        referrerpolicy="no-referrer"
+                        class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#012169]/75 via-[#012169]/40 to-[#001544]/85"></div>
+
+                    <div class="flex items-center justify-between relative z-10">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/25">
+                            <i class="fa-solid fa-crown text-amber-300"></i>
+                            <span>English 11th Form • Unit 4 (B1/B1+)</span>
+                        </span>
+                        <span class="text-xs text-white/95 bg-black/35 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 hidden sm:inline font-medium">
+                            <i class="fa-solid fa-language mr-1"></i> EN + RU перевод
+                        </span>
+                    </div>
+
+                    <div class="relative z-10 flex items-end justify-between">
+                        <div class="text-left">
+                            <span class="inline-block text-[11px] uppercase tracking-widest text-amber-300 font-bold mb-0.5">United Kingdom</span>
+                            <p class="text-xs sm:text-sm text-white/90 font-medium drop-shadow">Palace of Westminster &amp; River Thames, London</p>
+                        </div>
+                        <span class="text-[11px] text-white/80 bg-black/35 px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                            <i class="fa-solid fa-camera mr-1"></i>Real UK Photos
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Welcome Text & Action Content -->
+                <div class="p-6 sm:p-9 text-center">
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-uk-navy tracking-tight mb-2">
+                        Discovering the UK
+                    </h1>
+                    <p class="text-sm sm:text-base font-semibold text-uk-red mb-4">
+                        Интерактивный квиз по Великобритании • 11 класс (Unit 4)
+                    </p>
+
+                    <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-7 leading-relaxed">
+                        Проверь свои знания о географии, политической системе, символах и традициях Соединённого Королевства. Каждый вопрос сопровождается переводом на русский язык.
+                    </p>
+
+                    <!-- Feature Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 text-left">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-uk-navy/30 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-uk-navy text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-landmark-dome text-sm"></i>
+                                </div>
+                                <span class="text-xs font-bold text-uk-navy bg-uk-navy/10 px-2 py-0.5 rounded-md">7 в банке</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-sm">Выбор ответа</h3>
+                            <p class="text-xs text-slate-500 mt-1">География Британии и вопросы по фотографиям</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-uk-red/30 transition-colors">
+[16.12.2026 21:07] Тимоха: <div class="flex items-center justify-between mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-uk-red text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-pen-nib text-sm"></i>
+                                </div>
+                                <span class="text-xs font-bold text-uk-red bg-uk-red/10 px-2 py-0.5 rounded-md">5 в банке</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-sm">Ввод слова</h3>
+                            <p class="text-xs text-slate-500 mt-1">Впиши точный термин из 4-го юнита по контексту</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-uk-navy/30 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-uk-navy text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-puzzle-piece text-sm"></i>
+                                </div>
+                                <span class="text-xs font-bold text-uk-navy bg-uk-navy/10 px-2 py-0.5 rounded-md">4 в банке</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-sm">Сопоставление</h3>
+                            <p class="text-xs text-slate-500 mt-1">Соедини страны, символы и определения</p>
+                        </div>
+                    </div>
+
+                    <!-- Real-Life Photo Preview Strip -->
+                    <div id="welcome-gallery" class="grid grid-cols-4 gap-2 mb-6"></div>
+
+                    <!-- Scoring Rules Banner -->
+                    <div class="mb-7 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm text-left leading-relaxed">
+                        <strong>Каждый раз — 10 случайных вопросов из банка в 16.</strong> <strong>Баллы:</strong> с первой попытки — 1 балл, со второй или третьей — только 0.5. После 3 ошибок — 0. Отметка от 1 до 10: 1 — ни один ответ не верен, 10 — все 10 вопросов с первой попытки.
+                    </div>
+
+                    <!-- Action Buttons: Solo + Groups -->
+                    <div class="flex flex-col gap-3 items-center">
+                        <button id="start-btn" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-uk-navy hover:bg-uk-navyDark text-white font-bold text-base sm:text-lg shadow-lg shadow-uk-navy/25 transition-all duration-200 flex items-center justify-center gap-3 cursor-pointer">
+                            <span>Начать квиз • Start Quiz</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 mt-1">
+                            <button id="open-create-group-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-uk-red hover:bg-uk-redDark text-white font-bold text-sm sm:text-base shadow-md shadow-uk-red/20 transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-users-gear"></i>
+                                <span>Создать группу • Create Group</span>
+                            </button>
+                            <button id="open-join-group-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-uk-navy border-2 border-uk-navy font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-right-to-bracket"></i>
+                                <span>Вступить в группу • Join Group</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+[16.12.2026 21:07] Тимоха: <!-- ==================== 1B. CREATE GROUP SCREEN ==================== -->
+            <section id="create-group-screen" class="hidden animate-question p-6 sm:p-9">
+                <button id="back-from-create-btn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-uk-navy mb-5 cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Назад • Back</span>
+                </button>
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-uk-red text-white flex items-center justify-center text-2xl mx-auto mb-3 shadow-md">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-extrabold text-uk-navy">Создать группу</h2>
+                    <p class="text-sm text-slate-500 mt-1">Вы получите PIN-код комнаты и сможете запустить квиз для всех участников. За 1-е место в группе начисляется +1 дополнительный балл!</p>
+                </div>
+
+                <form id="create-group-form" class="max-w-md mx-auto space-y-4">
+                    <div>
+                        <label for="host-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Ваше имя (создатель группы)</label>
+                        <input id="host-name-input" type="text" maxlength="24" required placeholder="Например: Анна (Учитель) или Макс"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-uk-navy focus:outline-none text-base font-semibold text-slate-800" />
+                    </div>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                        <input id="host-plays-checkbox" type="checkbox" checked class="w-5 h-5 accent-uk-navy rounded cursor-pointer" />
+                        <span class="text-sm font-medium text-slate-700">Я тоже участвую и отвечаю на вопросы</span>
+                    </label>
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-uk-red hover:bg-uk-redDark text-white font-bold text-base shadow-lg shadow-uk-red/20 transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>Создать комнату и получить PIN</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- ==================== 1C. JOIN GROUP SCREEN ==================== -->
+            <section id="join-group-screen" class="hidden animate-question p-6 sm:p-9">
+                <button id="back-from-join-btn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-uk-navy mb-5 cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Назад • Back</span>
+                </button>
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-uk-navy text-white flex items-center justify-center text-2xl mx-auto mb-3 shadow-md">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-extrabold text-uk-navy">Вступить в группу</h2>
+                    <p class="text-sm text-slate-500 mt-1">Введите своё имя и 6-значный PIN-код, который назвал создатель группы.</p>
+                </div>
+
+                <form id="join-group-form" class="max-w-md mx-auto space-y-4">
+                    <div>
+                        <label for="player-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Ваше имя</label>
+[16.12.2026 21:07] Тимоха: <input id="player-name-input" type="text" maxlength="24" required placeholder="Например: Егор"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-uk-navy focus:outline-none text-base font-semibold text-slate-800" />
+                    </div>
+                    <div>
+                        <label for="room-pin-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">PIN-код группы (6 цифр)</label>
+                        <input id="room-pin-input" type="text" maxlength="6" inputmode="numeric" required placeholder="Например: 482915"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-uk-navy focus:outline-none text-center text-2xl tracking-[0.25em] font-extrabold text-uk-navy" />
+                    </div>
+                    <div id="join-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium"></div>
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-uk-navy hover:bg-uk-navyDark text-white font-bold text-base shadow-lg shadow-uk-navy/20 transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>Войти в лобби</span>
+                        <i class="fa-solid fa-door-open"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- ==================== 1D. GROUP LOBBY SCREEN ==================== -->
+            <section id="lobby-screen" class="hidden animate-question p-6 sm:p-9">
+                <div class="flex items-center justify-between mb-6">
+                    <button id="leave-lobby-btn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-uk-red cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Выйти из группы</span>
+                    </button>
+                    <span id="lobby-role-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-uk-navy/10 text-uk-navy">Участник</span>
+                </div>
+
+                <!-- PIN Banner -->
+                <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-uk-navy to-[#1a3a82] text-white text-center shadow-lg mb-6">
+                    <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">PIN-код группы • Game PIN</div>
+                    <div class="flex items-center justify-center gap-3">
+                        <span id="lobby-pin-display" class="font-display text-4xl sm:text-5xl font-extrabold tracking-[0.18em]">000000</span>
+                        <button id="copy-pin-btn" type="button" title="Скопировать PIN" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <p id="copy-pin-toast" class="text-xs text-emerald-300 mt-1.5 h-4"></p>
+                    <p class="text-xs text-white/80 mt-1">1-е место по правильным ответам получает <strong class="text-amber-300">+1 дополнительный балл</strong>!</p>
+                </div>
+
+                <!-- Players List -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-users text-uk-red"></i>
+                            <span>Участники (<span id="lobby-player-count">0</span>)</span>
+                        </h3>
+                        <button id="add-bots-btn" type="button" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors cursor-pointer">
+[16.12.2026 21:07] Тимоха: <i class="fa-solid fa-robot mr-1"></i>Добавить 3 ботов (тест)
+                        </button>
+                    </div>
+                    <div id="lobby-players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- Host Launch or Participant Waiting -->
+                <div id="host-controls" class="hidden">
+                    <button id="host-start-quiz-btn" type="button" class="w-f
