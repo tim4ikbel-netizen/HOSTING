@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
-const PUBLIC_INDEX = path.join(__dirname, 'public', 'index.html');
+const PUBLIC_INDEX = path.join(__dirname, 'index.html');
 const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
 
 const rooms = new Map();
